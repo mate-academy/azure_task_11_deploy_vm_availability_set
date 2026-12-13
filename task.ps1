@@ -1,4 +1,6 @@
-$location = "westus2" # any region that is available in your Azure subscription
+$ErrorActionPreference = "Stop"
+
+$location = "denmarkeast" # any region that is available in your Azure subscription
 $resourceGroupName = "mate-azure-task-11"
 $networkSecurityGroupName = "defaultnsg"
 $virtualNetworkName = "vnet"
@@ -23,17 +25,31 @@ New-AzNetworkSecurityGroup -Name $networkSecurityGroupName -ResourceGroupName $r
 $subnet = New-AzVirtualNetworkSubnetConfig -Name $subnetName -AddressPrefix $subnetAddressPrefix
 New-AzVirtualNetwork -Name $virtualNetworkName -ResourceGroupName $resourceGroupName -Location $location -AddressPrefix $vnetAddressPrefix -Subnet $subnet
 
-New-AzSshKey -Name $sshKeyName -ResourceGroupName $resourceGroupName -PublicKey $sshKeyPublicKey
+New-AzSshKey -Name $sshKeyName -ResourceGroupName $resourceGroupName -PublicKey $sshKeyPublicKey -Location $location
 
-for (($zone = 1); ($zone -le 2); ($zone++) ) {
+$availabilitySet = New-AzAvailabilitySet `
+    -Name $availabilitySetName `
+    -ResourceGroupName $resourceGroupName `
+    -Location $location `
+    -PlatformFaultDomainCount 2 `
+    -PlatformUpdateDomainCount 5 `
+    -Sku "Aligned"
+
+$credential = Get-Credential -UserName "anna" -Message "Enter VM credentials"
+
+for (($i = 1); ($i -le 2); ($i++) ) {
     New-AzVm `
     -ResourceGroupName $resourceGroupName `
-    -Name "$vmName-$zone" `
+    -Name "$vmName-$i" `
     -Location $location `
     -image $vmImage `
     -size $vmSize `
     -SubnetName $subnetName `
     -VirtualNetworkName $virtualNetworkName `
     -SecurityGroupName $networkSecurityGroupName `
-    -SshKeyName $sshKeyName -Zone $zone
+    -AvailabilitySetName $availabilitySetName `
+    -SshKeyName $sshKeyName `
+    -Credential $credential `
+    -PublicIpAddressName ""
+
 }
