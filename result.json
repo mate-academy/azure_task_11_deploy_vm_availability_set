@@ -1,0 +1,23 @@
+{
+  "ResourceGroupName": "mate-azure-task-11",
+  "Location": "denmarkeast",
+  "VirtualMachines": [
+    {
+      "Name": "matebox-1",
+      "VMSize": "Standard_B1s",
+      "AvailabilitySet": "mateavalset"
+    },
+    {
+      "Name": "matebox-2",
+      "VMSize": "Standard_B1s",
+      "AvailabilitySet": "mateavalset"
+    }
+  ],
+  "Image": "Ubuntu2204",
+  "NetworkSecurityGroup": "defaultnsg",
+  "VirtualNetwork": "vnet",
+  "Subnet": "default",
+  "SSHKey": "linuxboxsshkey",
+  "AvailabilitySetName": "mateavalset",
+  "ValidationStatus": "Passed"
+}
