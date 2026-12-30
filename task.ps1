@@ -1,4 +1,8 @@
-$location = "westus2" # any region that is available in your Azure subscription
+param(
+    [string]$sshKeyPath = "$HOME/.ssh/id_ed25519.pub"
+)
+$ErrorActionPreference = "Stop"
+$location = "denmarkeast" # any region that is available in your Azure subscription
 $resourceGroupName = "mate-azure-task-11"
 $networkSecurityGroupName = "defaultnsg"
 $virtualNetworkName = "vnet"
@@ -6,7 +10,7 @@ $subnetName = "default"
 $vnetAddressPrefix = "10.0.0.0/16"
 $subnetAddressPrefix = "10.0.0.0/24"
 $sshKeyName = "linuxboxsshkey"
-$sshKeyPublicKey = Get-Content "~/.ssh/id_rsa.pub" 
+#$sshKeyPublicKey = Get-Content "~/.ssh/id_rsa.pub"
 $vmName = "matebox"
 $vmImage = "Ubuntu2204"
 $vmSize = "Standard_B1s"
@@ -23,17 +27,48 @@ New-AzNetworkSecurityGroup -Name $networkSecurityGroupName -ResourceGroupName $r
 $subnet = New-AzVirtualNetworkSubnetConfig -Name $subnetName -AddressPrefix $subnetAddressPrefix
 New-AzVirtualNetwork -Name $virtualNetworkName -ResourceGroupName $resourceGroupName -Location $location -AddressPrefix $vnetAddressPrefix -Subnet $subnet
 
-New-AzSshKey -Name $sshKeyName -ResourceGroupName $resourceGroupName -PublicKey $sshKeyPublicKey
+if (Test-Path -LiteralPath $sshKeyPath -PathType Leaf) {
+    $sshKeyPublicKey = (Get-Content -LiteralPath $sshKeyPath -Raw).Trim()
 
-for (($zone = 1); ($zone -le 2); ($zone++) ) {
-    New-AzVm `
+    New-AzSshKey `
+        -Name $sshKeyName `
+        -ResourceGroupName $resourceGroupName `
+        -Location $location `
+        -PublicKey $sshKeyPublicKey
+}
+else {
+    New-AzSshKey `
+        -Name $sshKeyName `
+        -ResourceGroupName $resourceGroupName `
+        -Location $location
+}
+
+New-AzAvailabilitySet `
     -ResourceGroupName $resourceGroupName `
-    -Name "$vmName-$zone" `
+    -Name $availabilitySetName `
     -Location $location `
-    -image $vmImage `
-    -size $vmSize `
-    -SubnetName $subnetName `
-    -VirtualNetworkName $virtualNetworkName `
-    -SecurityGroupName $networkSecurityGroupName `
-    -SshKeyName $sshKeyName -Zone $zone
+    -PlatformFaultDomainCount 2 `
+    -PlatformUpdateDomainCount 5 `
+    -Sku Aligned
+
+$credential = [PSCredential]::new(
+    "azureuser",
+    [System.Security.SecureString]::new()
+)
+
+foreach ($number in 1..2) {
+    New-AzVM `
+        -ResourceGroupName $resourceGroupName `
+        -Name "$vmName-$number" `
+        -Location $location `
+        -Image $vmImage `
+        -Size $vmSize `
+        -SubnetName $subnetName `
+        -VirtualNetworkName $virtualNetworkName `
+        -SecurityGroupName $networkSecurityGroupName `
+        -SshKeyName $sshKeyName `
+        -Credential $credential `
+        -SecurityType Standard `
+        -PublicIpAddressName "" `
+        -AvailabilitySetName $availabilitySetName
 }
