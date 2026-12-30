@@ -1,0 +1,274 @@
+[
+  {
+    "ResourceGroupName": "mate-azure-task-11",
+    "Id": "/subscriptions/cedf698a-b436-4412-b398-6a1935287d92/resourceGroups/mate-azure-task-11/providers/Microsoft.Compute/virtualMachines/matebox-1",
+    "VmId": "86fdb6b6-5a90-416f-bd4f-e76ee30988dd",
+    "Name": "matebox-1",
+    "Type": "Microsoft.Compute/virtualMachines",
+    "Location": "denmarkeast",
+    "ExtendedLocation": null,
+    "LicenseType": null,
+    "Tags": {},
+    "AvailabilitySetReference": {
+      "Id": "/subscriptions/cedf698a-b436-4412-b398-6a1935287d92/resourceGroups/mate-azure-task-11/providers/Microsoft.Compute/availabilitySets/MATEAVALSET"
+    },
+    "DiagnosticsProfile": null,
+    "Extensions": [],
+    "HardwareProfile": {
+      "VmSize": "Standard_B1s",
+      "VmSizeProperties": null,
+      "ProcessorMode": null
+    },
+    "FlexProfile": null,
+    "InstanceView": null,
+    "NetworkProfile": {
+      "NetworkInterfaces": [
+        {
+          "Primary": null,
+          "DeleteOption": null,
+          "Id": "/subscriptions/cedf698a-b436-4412-b398-6a1935287d92/resourceGroups/mate-azure-task-11/providers/Microsoft.Network/networkInterfaces/matebox-1"
+        }
+      ],
+      "NetworkApiVersion": null,
+      "NetworkInterfaceConfigurations": null,
+      "InterconnectGroupProfile": null
+    },
+    "SecurityProfile": {
+      "UefiSettings": null,
+      "EncryptionAtHost": null,
+      "SecurityType": "Standard",
+      "EncryptionIdentity": null,
+      "ProxyAgentSettings": null
+    },
+    "OsName": null,
+    "OsVersion": null,
+    "HyperVGeneration": null,
+    "OSProfile": {
+      "ComputerName": "matebox-1",
+      "AdminUsername": "azureuser",
+      "AdminPassword": null,
+      "CustomData": null,
+      "WindowsConfiguration": null,
+      "LinuxConfiguration": {
+        "DisablePasswordAuthentication": true,
+        "Ssh": {
+          "PublicKeys": [
+            {
+              "Path": "/home/azureuser/.ssh/authorized_keys",
+              "KeyData": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBqH4Ls87ES1nGqXCsyw0GzpW0hVr8vDD/BSym1uHIds strozhuk210906@gmail.com"
+            }
+          ]
+        },
+        "ProvisionVMAgent": true,
+        "PatchSettings": {
+          "PatchMode": "ImageDefault",
+          "AssessmentMode": "ImageDefault",
+          "AutomaticByPlatformSettings": null
+        },
+        "EnableVMAgentPlatformUpdates": true
+      },
+      "Secrets": [],
+      "AllowExtensionOperations": true,
+      "RequireGuestProvisionSignal": true
+    },
+    "BillingProfile": null,
+    "Plan": null,
+    "ProvisioningState": "Succeeded",
+    "StorageProfile": {
+      "ImageReference": {
+        "Publisher": "Canonical",
+        "Offer": "0001-com-ubuntu-server-jammy",
+        "Sku": "22_04-lts-gen2",
+        "Version": "latest",
+        "ExactVersion": "22.04.202612120",
+        "SharedGalleryImageId": null,
+        "CommunityGalleryImageId": null,
+        "Id": null
+      },
+      "OsDisk": {
+        "OsType": "Linux",
+        "EncryptionSettings": null,
+        "Name": "matebox-1_OsDisk_1_1f9a9df6eddd4c20837de2ecdf55943c",
+        "Vhd": null,
+        "Image": null,
+        "Caching": "ReadWrite",
+        "WriteAcceleratorEnabled": null,
+        "DiffDiskSettings": null,
+        "CreateOption": "FromImage",
+        "DiskSizeGB": 30,
+        "StorageFaultDomainAlignment": null,
+        "ManagedDisk": {
+          "StorageAccountType": "Premium_LRS",
+          "DiskEncryptionSet": null,
+          "SecurityProfile": null,
+          "AdditionalDiskProperties": null,
+          "Id": "/subscriptions/cedf698a-b436-4412-b398-6a1935287d92/resourceGroups/mate-azure-task-11/providers/Microsoft.Compute/disks/matebox-1_OsDisk_1_1f9a9df6eddd4c20837de2ecdf55943c"
+        },
+        "DeleteOption": "Detach"
+      },
+      "DataDisks": [],
+      "DiskControllerType": "SCSI",
+      "AlignRegionalDisksToVMZone": false,
+      "DiskApiVersion": null
+    },
+    "DisplayHint": 0,
+    "Identity": null,
+    "Zones": [],
+    "FullyQualifiedDomainName": null,
+    "AdditionalCapabilities": null,
+    "ProximityPlacementGroup": null,
+    "Host": null,
+    "VirtualMachineScaleSet": null,
+    "EvictionPolicy": null,
+    "Priority": null,
+    "HostGroup": null,
+    "CapacityReservation": null,
+    "UserData": null,
+    "ApplicationProfile": null,
+    "PlatformFaultDomain": null,
+    "TimeCreated": "2026-12-30T08:59:44.4185413Z",
+    "Etag": "\"1\"",
+    "Placement": null,
+    "AddProxyAgentExtension": null,
+    "ScheduledEventsPolicy": null,
+    "ResiliencyProfile": null,
+    "RequestId": "cda5bc5f-1fd5-45ff-9042-7f359c497e31",
+    "StatusCode": 200
+  },
+  {
+    "ResourceGroupName": "mate-azure-task-11",
+    "Id": "/subscriptions/cedf698a-b436-4412-b398-6a1935287d92/resourceGroups/mate-azure-task-11/providers/Microsoft.Compute/virtualMachines/matebox-2",
+    "VmId": "6397dc8e-f70f-4b7c-9f1c-45bf4215c73b",
+    "Name": "matebox-2",
+    "Type": "Microsoft.Compute/virtualMachines",
+    "Location": "denmarkeast",
+    "ExtendedLocation": null,
+    "LicenseType": null,
+    "Tags": {},
+    "AvailabilitySetReference": {
+      "Id": "/subscriptions/cedf698a-b436-4412-b398-6a1935287d92/resourceGroups/mate-azure-task-11/providers/Microsoft.Compute/availabilitySets/MATEAVALSET"
+    },
+    "DiagnosticsProfile": null,
+    "Extensions": [],
+    "HardwareProfile": {
+      "VmSize": "Standard_B1s",
+      "VmSizeProperties": null,
+      "ProcessorMode": null
+    },
+    "FlexProfile": null,
+    "InstanceView": null,
+    "NetworkProfile": {
+      "NetworkInterfaces": [
+        {
+          "Primary": null,
+          "DeleteOption": null,
+          "Id": "/subscriptions/cedf698a-b436-4412-b398-6a1935287d92/resourceGroups/mate-azure-task-11/providers/Microsoft.Network/networkInterfaces/matebox-2"
+        }
+      ],
+      "NetworkApiVersion": null,
+      "NetworkInterfaceConfigurations": null,
+      "InterconnectGroupProfile": null
+    },
+    "SecurityProfile": {
+      "UefiSettings": null,
+      "EncryptionAtHost": null,
+      "SecurityType": "Standard",
+      "EncryptionIdentity": null,
+      "ProxyAgentSettings": null
+    },
+    "OsName": null,
+    "OsVersion": null,
+    "HyperVGeneration": null,
+    "OSProfile": {
+      "ComputerName": "matebox-2",
+      "AdminUsername": "azureuser",
+      "AdminPassword": null,
+      "CustomData": null,
+      "WindowsConfiguration": null,
+      "LinuxConfiguration": {
+        "DisablePasswordAuthentication": true,
+        "Ssh": {
+          "PublicKeys": [
+            {
+              "Path": "/home/azureuser/.ssh/authorized_keys",
+              "KeyData": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBqH4Ls87ES1nGqXCsyw0GzpW0hVr8vDD/BSym1uHIds strozhuk210906@gmail.com"
+            }
+          ]
+        },
+        "ProvisionVMAgent": true,
+        "PatchSettings": {
+          "PatchMode": "ImageDefault",
+          "AssessmentMode": "ImageDefault",
+          "AutomaticByPlatformSettings": null
+        },
+        "EnableVMAgentPlatformUpdates": true
+      },
+      "Secrets": [],
+      "AllowExtensionOperations": true,
+      "RequireGuestProvisionSignal": true
+    },
+    "BillingProfile": null,
+    "Plan": null,
+    "ProvisioningState": "Succeeded",
+    "StorageProfile": {
+      "ImageReference": {
+        "Publisher": "Canonical",
+        "Offer": "0001-com-ubuntu-server-jammy",
+        "Sku": "22_04-lts-gen2",
+        "Version": "latest",
+        "ExactVersion": "22.04.202612120",
+        "SharedGalleryImageId": null,
+        "CommunityGalleryImageId": null,
+        "Id": null
+      },
+      "OsDisk": {
+        "OsType": "Linux",
+        "EncryptionSettings": null,
+        "Name": "matebox-2_OsDisk_1_db44a18c388645ae82b7036bf94595e2",
+        "Vhd": null,
+        "Image": null,
+        "Caching": "ReadWrite",
+        "WriteAcceleratorEnabled": null,
+        "DiffDiskSettings": null,
+        "CreateOption": "FromImage",
+        "DiskSizeGB": 30,
+        "StorageFaultDomainAlignment": null,
+        "ManagedDisk": {
+          "StorageAccountType": "Premium_LRS",
+          "DiskEncryptionSet": null,
+          "SecurityProfile": null,
+          "AdditionalDiskProperties": null,
+          "Id": "/subscriptions/cedf698a-b436-4412-b398-6a1935287d92/resourceGroups/mate-azure-task-11/providers/Microsoft.Compute/disks/matebox-2_OsDisk_1_db44a18c388645ae82b7036bf94595e2"
+        },
+        "DeleteOption": "Detach"
+      },
+      "DataDisks": [],
+      "DiskControllerType": "SCSI",
+      "AlignRegionalDisksToVMZone": false,
+      "DiskApiVersion": null
+    },
+    "DisplayHint": 0,
+    "Identity": null,
+    "Zones": [],
+    "FullyQualifiedDomainName": null,
+    "AdditionalCapabilities": null,
+    "ProximityPlacementGroup": null,
+    "Host": null,
+    "VirtualMachineScaleSet": null,
+    "EvictionPolicy": null,
+    "Priority": null,
+    "HostGroup": null,
+    "CapacityReservation": null,
+    "UserData": null,
+    "ApplicationProfile": null,
+    "PlatformFaultDomain": null,
+    "TimeCreated": "2026-12-30T09:00:39.9632204Z",
+    "Etag": "\"1\"",
+    "Placement": null,
+    "AddProxyAgentExtension": null,
+    "ScheduledEventsPolicy": null,
+    "ResiliencyProfile": null,
+    "RequestId": "cda5bc5f-1fd5-45ff-9042-7f359c497e31",
+    "StatusCode": 200
+  }
+]
